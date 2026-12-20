@@ -14,7 +14,7 @@ tickets = {
     102: {
         "id": 102,
         "title": "Email not working",
-        "status": "closed",
+        "status": "open",
         "assigned_to": "Amit"
     },
     103: {
@@ -22,7 +22,37 @@ tickets = {
         "title": "VPN connection issue",
         "status": "open",
         "assigned_to": "Priya"
-    }
+    },
+     104: {
+            "id": 104,
+            "title": "timeout issue",
+            "status": "in_progress",
+            "assigned_to": "suresh"
+        },
+    105: {
+            "id": 105,
+            "title": "internal error issue",
+            "status": "in_progress",
+            "assigned_to": "rakesh"
+            },
+    106: {
+        "id": 106,
+        "title": "permission issue",
+        "status": "in_progress",
+        "assigned_to": "mohan"
+        },
+    107: {
+            "id": 107,
+            "title": "login failed",
+            "status": "in_progress",
+            "assigned_to": "kishan"
+    },
+        108: {
+        "id": 108,
+        "title": "Email not getting",
+        "status": "closed",
+        "assigned_to": "RAJesh"
+    },
 }
 
 
@@ -81,6 +111,30 @@ def list_all_tickets() -> list:
         ticket
         for ticket in tickets.values()        
     ]
+
+# TOOL: Search tickets using multiple keywords
+@mcp.tool()
+def search_tickets(search_query: str) -> list:
+    """
+    Search all tickets using relevant keywords.
+    Search across ticket titles regardless of status.
+    Returns all matching tickets.
+    """
+
+    query_words = search_query.lower().split()
+
+    matching_tickets = []
+
+    for ticket in tickets.values():
+
+        title = ticket["title"].lower()
+
+        # Match any meaningful search keyword
+        if any(word in title for word in query_words):
+
+            matching_tickets.append(ticket)
+
+    return matching_tickets
 
 
 if __name__ == "__main__":

@@ -69,12 +69,33 @@ async def main():
                 # 5. Send question + available tools to OpenAI
                 response = client.responses.create(
                     model="gpt-4o-mini",
-                    instructions=(
-                        "You are an IT Support AI Agent. "
-                        "Use the available MCP tools whenever "
-                        "the user asks about ticket information "
-                        "or ticket updates. Never invent ticket data."
-                    ),
+                   instructions=(
+                    "You are an intelligent IT Support AI Agent. "
+
+                    "Understand the user's intent instead of "
+                    "looking for exact title matches. "
+
+                    "For ticket searches, identify the main issue "
+                    "or problem mentioned by the user. "
+
+                    "Search for all tickets related to that issue, "
+                    "including tickets with similar wording. "
+
+                    "For example, login issue should also match "
+                    "login failed. Authentication problems may "
+                    "also relate to login issues. "
+
+                    "Always use search_tickets for issue-related searches. "
+
+                    "Return ALL matching tickets regardless of status: "
+                    "open, in_progress, or closed. "
+
+                    "Never limit results to only the first matching ticket. "
+
+                    "Never invent ticket information."
+                ),
+
+
                     input=question,
                     tools=openai_tools,
                 )
