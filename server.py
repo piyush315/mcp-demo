@@ -72,6 +72,16 @@ def list_open_tickets() -> list:
         if ticket["status"] == "open"
     ]
 
+# TOOL 3: List open tickets
+@mcp.tool()
+def list_all_tickets() -> list:
+    """Get all currently all support tickets."""
+
+    return [
+        ticket
+        for ticket in tickets.values()        
+    ]
+
 
 if __name__ == "__main__":
     mcp.run()
